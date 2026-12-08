@@ -18,6 +18,14 @@ hide empty members
 '   Interface <|.. Class    ' realization:    Class implements Interface
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top.)
 
+interface Chargeable {
+  + charge() : void
+}
+
+' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
+'       (with their fields and methods), then add the arrows between all four
+'       types.
+
 abstract class Vehicle {
   # make : String
   + Vehicle(make : String)
@@ -39,9 +47,5 @@ class ElectricCar {
 Vehicle <|-- Car
 Car <|-- ElectricCar
 Chargeable <|.. ElectricCar
-
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
-'       (with their fields and methods), then add the arrows between all four
-'       types.
 
 @enduml
