@@ -1,3 +1,5 @@
+import java.util.regex.Pattern;
+
 /**
  * Exercise (Chapter 14: Regular Expressions) — writing patterns and matching.
  *
@@ -10,6 +12,13 @@
  */
 public class Validators {
 
+  private static final Pattern EMAIL =
+          Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
+  private static final Pattern PHONE =
+          Pattern.compile("\\d{3}-\\d{3}-\\d{4}");
+  private static final Pattern VARIABLE =
+          Pattern.compile("^[a-zA-Z_$][a-zA-Z0-9_$]*$");
+
   /**
    * Returns whether {@code input} looks like an email address: one or more
    * "local" characters (letters, digits, or any of {@code . _ % + -}), then an
@@ -21,7 +30,7 @@ public class Validators {
    */
   public static boolean isEmail(String input) {
     // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    return input.matches(EMAIL.pattern());
   }
 
   /**
@@ -34,7 +43,7 @@ public class Validators {
    */
   public static boolean isPhoneNumber(String input) {
     // TODO
-    return false;
+    return input.matches(PHONE.pattern());
   }
 
   /**
@@ -47,6 +56,6 @@ public class Validators {
    */
   public static boolean isJavaVariableName(String input) {
     // TODO
-    return false;
+    return input.matches(VARIABLE.pattern());
   }
 }
