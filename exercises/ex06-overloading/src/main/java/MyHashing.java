@@ -54,7 +54,9 @@ public class MyHashing {
    */
   public int hash(char value) {
     // TODO
-    return 0;
+    int prev = seed;
+    seed = value;
+    return (prev + seed) % MODULO;
   }
 
   /**
@@ -67,6 +69,12 @@ public class MyHashing {
    */
   public static int hash(String value) {
     // TODO: String.toCharArray() may help.
-    return 0;
+    char[] chars = value.toCharArray();
+    int result = 0;
+    for (char c : chars) {
+      result += c;
+    }
+
+    return result;
   }
 }

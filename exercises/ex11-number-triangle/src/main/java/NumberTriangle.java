@@ -109,7 +109,20 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle current = this;
+
+    for (int i = 0, len = path.length(); i < len; i++) {
+      char c = path.charAt(i);
+      if (c == 'l') {
+        current = current.left;
+      }
+      else if (c == 'r') {
+        current = current.right;
+      }
+      else throw new IllegalArgumentException("Illegal character: " + c);
+    }
+
+    return current.getRoot();
   }
 
   /**
@@ -165,26 +178,56 @@ public class NumberTriangle {
     // Open the file and get a BufferedReader object, whose methods are convenient
     // to work with when reading a file line by line. See the file-reading section
     // of the "APIs, JSON, and Files" chapter.
-    BufferedReader br = Files.newBufferedReader(Path.of(fname));
+    //
+    // A relative path is resolved against the working directory. Maven runs this
+    // module from exercises/ex11-number-triangle, but IntelliJ's green ▶ runs it
+    // from the repository root, so fall back to this exercise's folder when the
+    // file isn't found where we are.
+    Path path = Path.of(fname);
+    if (!Files.exists(path) && !path.isAbsolute()) {
+      Path inExercise = Path.of("exercises", "ex11-number-triangle").resolve(fname);
+      if (Files.exists(inExercise)) {
+        path = inExercise;
+      }
+    }
+    BufferedReader br = Files.newBufferedReader(path);
 
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
+    NumberTriangle[] lastline = new NumberTriangle[0];
+    NumberTriangle[] current;
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
 
     String line = br.readLine();
     while (line != null) {
+      String[] raws = line.split(" ");
+      int[] numbers = new int[raws.length];
+      for (int i = 0; i < numbers.length; i++) {
+        numbers[i] = Integer.parseInt(raws[i]);
+      }
 
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
+      current = new NumberTriangle[lastline.length + 1];
 
-      // TODO: process the line. Splitting it on spaces gives you the numbers in
-      //       this row; make a NumberTriangle for each one, then wire this row up
-      //       as the children of the previous row. Remember the aliasing: the
-      //       right child of one node is the left child of the next node over.
+      for (int i = 0; i < numbers.length; i++) {
+        current[i] = new NumberTriangle(numbers[i]);
+      }
+
+      if (top == null) {
+        top = current[0];
+      }
+
+      for (int i = 0; i < numbers.length - 1; i++) {
+        lastline[i].setLeft(current[i]);
+      }
+
+      for (int i = 1; i < numbers.length; i++) {
+        lastline[i - 1].setRight(current[i]);
+      }
+
+      lastline = current;
 
       // read the next line
       line = br.readLine();
