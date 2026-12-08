@@ -18,21 +18,16 @@ hide empty members
 '   Interface <|.. Class    ' realization:    Class implements Interface
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top.)
 
-interface Chargeable {
-  + charge() : void
-}
-
 abstract class Vehicle {
   # make : String
   + Vehicle(make : String)
-  + maxSpeed() : int
+  {abstract} + maxSpeed() : int
 }
 
 class Car {
   + Car(make : String)
   + maxSpeed() : int
 }
-Vehicle <|-- Car
 
 class ElectricCar {
   - batteryLevel : int
@@ -40,9 +35,10 @@ class ElectricCar {
   + maxSpeed() : int
   + charge() : void
 }
+
+Vehicle <|-- Car
 Car <|-- ElectricCar
 Chargeable <|.. ElectricCar
-
 
 ' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
 '       (with their fields and methods), then add the arrows between all four
