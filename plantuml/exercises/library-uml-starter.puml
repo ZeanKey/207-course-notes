@@ -42,4 +42,56 @@ abstract class Item {
 
 ' TODO: add the arrows between all of your types.
 
+abstract class Item {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
+}
+
+interface Borrowable {
+  + getLoanPeriodDays() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : void
+}
+
+class Book {
+  + getLoanPeriodDays() : int
+}
+
+class DVD {
+  + getLoanPeriodDays() : int
+}
+
+class ReferenceItem
+
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  + logIn(memberNumber : String) : boolean
+  + placeHold(item : Borrowable) : Hold
+}
+
+class Librarian {
+  + addItem(item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Catalogue {
+  + addItem(item : Item) : void
+}
+
+class Hold
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+Catalogue o-- Item
+Librarian --> Catalogue
+Hold --> Member
+Hold --> Borrowable
+
 @enduml
